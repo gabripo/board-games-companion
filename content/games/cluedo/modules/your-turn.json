@@ -1,0 +1,90 @@
+{
+  "id": "your-turn",
+  "kind": "actions",
+  "title": {
+    "en": "Your turn",
+    "it": "Il tuo turno"
+  },
+  "ruleRefs": ["turn"],
+  "actions": [
+    {
+      "id": "walk",
+      "name": {
+        "en": "Walk",
+        "it": "Cammina"
+      },
+      "effect": {
+        "en": "Up to the total rolled, no diagonals, not through other characters.",
+        "it": "Fino al totale dei dadi, niente diagonali, non attraverso altri personaggi."
+      },
+      "ruleRefs": ["movement", "blocked", "enter-room"]
+    },
+    {
+      "id": "passage",
+      "name": {
+        "en": "Secret passage",
+        "it": "Passaggio segreto"
+      },
+      "effect": {
+        "en": "Go straight to the opposite corner room.",
+        "it": "Vai direttamente nella stanza d'angolo opposta."
+      },
+      "limit": {
+        "en": "Only if you start in a corner room.",
+        "it": "Solo se inizi in una stanza d'angolo."
+      },
+      "sceneRef": {
+        "sceneId": "rooms"
+      },
+      "ruleRefs": ["secret-passages"]
+    },
+    {
+      "id": "stay",
+      "name": {
+        "en": "Stay",
+        "it": "Resta"
+      },
+      "effect": {
+        "en": "Don't move and suggest again in the same room.",
+        "it": "Non muoverti e fai un'altra ipotesi nella stessa stanza."
+      },
+      "limit": {
+        "en": "Only if you start in a room.",
+        "it": "Solo se inizi in una stanza."
+      },
+      "ruleRefs": ["stay-in-room"]
+    },
+    {
+      "id": "suggest",
+      "name": {
+        "en": "Suggest",
+        "it": "Fai un'ipotesi"
+      },
+      "effect": {
+        "en": "Name a character, a weapon and your room; the first player on your left who can shows you a card.",
+        "it": "Nomina un personaggio, un'arma e la tua stanza; il primo alla tua sinistra che può ti mostra una carta."
+      },
+      "limit": {
+        "en": "Only in a room.",
+        "it": "Solo in una stanza."
+      },
+      "ruleRefs": ["suggestion", "move-suggested", "show-card"]
+    },
+    {
+      "id": "accuse",
+      "name": {
+        "en": "Accuse",
+        "it": "Accusa"
+      },
+      "effect": {
+        "en": "Name all three and check the envelope in secret.",
+        "it": "Nomina tutte e tre le carte e controlla la busta in segreto."
+      },
+      "limit": {
+        "en": "Once per game, while in a room.",
+        "it": "Una volta a partita, mentre sei in una stanza."
+      },
+      "ruleRefs": ["accusation", "accusation-right", "accusation-wrong"]
+    }
+  ]
+}

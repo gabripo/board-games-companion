@@ -1,0 +1,195 @@
+{
+  "areas": [
+    {
+      "id": "board",
+      "name": {
+        "en": "Board",
+        "it": "Tabellone"
+      }
+    },
+    {
+      "id": "cards",
+      "name": {
+        "en": "Cards",
+        "it": "Carte"
+      }
+    },
+    {
+      "id": "players",
+      "name": {
+        "en": "Players",
+        "it": "Giocatori"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "characters",
+      "areaId": "board",
+      "text": {
+        "en": "Put all six characters on their coloured start spaces. Everyone chooses one to play.",
+        "it": "Mettete i sei personaggi sulle caselle iniziali del loro colore. Ognuno ne sceglie uno."
+      },
+      "components": ["board", "character-tokens"],
+      "sceneRef": {
+        "sceneId": "board"
+      },
+      "ruleRefs": ["tokens-setup"]
+    },
+    {
+      "id": "weapons",
+      "areaId": "board",
+      "text": {
+        "en": "Put each weapon in a different room, at random.",
+        "it": "Mettete ogni arma in una stanza diversa, a caso."
+      },
+      "components": ["weapon-tokens"],
+      "sceneRef": {
+        "sceneId": "board"
+      },
+      "ruleRefs": ["tokens-setup"]
+    },
+    {
+      "id": "clue-deck",
+      "areaId": "cards",
+      "text": {
+        "en": "Shuffle the 29 Clue cards and put them face down beside the board (skip this in the classic variant).",
+        "it": "Mescolate le 29 carte Indizio e mettetele coperte accanto al tabellone (saltate questo passo nella variante classica)."
+      },
+      "components": ["clue-cards"],
+      "sceneRef": {
+        "sceneId": "board",
+        "hotspotId": "clue-deck"
+      },
+      "ruleRefs": ["clue-cards"]
+    },
+    {
+      "id": "solution",
+      "areaId": "cards",
+      "text": {
+        "en": "Shuffle characters, weapons and rooms separately. Slip the top card of each into the envelope, unseen, and put it in the centre of the board.",
+        "it": "Mescolate separatamente personaggi, armi e stanze. Infilate nella busta la prima carta di ogni mazzo senza guardarla e mettetela al centro del tabellone."
+      },
+      "components": ["case-cards", "envelope"],
+      "sceneRef": {
+        "sceneId": "rooms",
+        "hotspotId": "envelope"
+      },
+      "ruleRefs": ["solution"]
+    },
+    {
+      "id": "shuffle-rest",
+      "areaId": "cards",
+      "text": {
+        "en": "Shuffle the remaining 18 cards together.",
+        "it": "Mescolate insieme le 18 carte rimaste."
+      },
+      "components": ["case-cards"],
+      "ruleRefs": ["deal"]
+    },
+    {
+      "id": "room-cards",
+      "areaId": "cards",
+      "text": {
+        "en": "Put 4 of them face down in four different rooms (the corners for a quicker game).",
+        "it": "Mettetene 4 coperte in quattro stanze diverse (gli angoli per una partita più veloce)."
+      },
+      "components": ["case-cards"],
+      "sceneRef": {
+        "sceneId": "rooms"
+      },
+      "conditions": {
+        "playerCount": [2]
+      },
+      "ruleRefs": ["two-player-setup"]
+    },
+    {
+      "id": "deal-2p",
+      "areaId": "cards",
+      "text": {
+        "en": "Deal the other 14: 7 each.",
+        "it": "Distribuite le altre 14: 7 a testa."
+      },
+      "components": ["case-cards"],
+      "conditions": {
+        "playerCount": [2]
+      },
+      "ruleRefs": ["two-player-setup"]
+    },
+    {
+      "id": "deal-3p",
+      "areaId": "cards",
+      "text": {
+        "en": "Deal them all: 6 each.",
+        "it": "Distribuitele tutte: 6 a testa."
+      },
+      "components": ["case-cards"],
+      "conditions": {
+        "playerCount": [3]
+      },
+      "ruleRefs": ["deal"]
+    },
+    {
+      "id": "deal-4p",
+      "areaId": "cards",
+      "text": {
+        "en": "Deal them all: two players get 5, two get 4.",
+        "it": "Distribuitele tutte: due giocatori ne hanno 5, due ne hanno 4."
+      },
+      "components": ["case-cards"],
+      "conditions": {
+        "playerCount": [4]
+      },
+      "ruleRefs": ["deal"]
+    },
+    {
+      "id": "deal-5p",
+      "areaId": "cards",
+      "text": {
+        "en": "Deal them all: three players get 4, two get 3.",
+        "it": "Distribuitele tutte: tre giocatori ne hanno 4, due ne hanno 3."
+      },
+      "components": ["case-cards"],
+      "conditions": {
+        "playerCount": [5]
+      },
+      "ruleRefs": ["deal"]
+    },
+    {
+      "id": "deal-6p",
+      "areaId": "cards",
+      "text": {
+        "en": "Deal them all: 3 each.",
+        "it": "Distribuitele tutte: 3 a testa."
+      },
+      "components": ["case-cards"],
+      "conditions": {
+        "playerCount": [6]
+      },
+      "ruleRefs": ["deal"]
+    },
+    {
+      "id": "sheets",
+      "areaId": "players",
+      "text": {
+        "en": "Everyone takes a sheet and a pen, and secretly marks the cards in their hand.",
+        "it": "Ognuno prende un foglio e una penna e segna in segreto le carte che ha in mano."
+      },
+      "components": ["notepad"],
+      "sceneRef": {
+        "sceneId": "notepad"
+      },
+      "ruleRefs": ["notes"]
+    },
+    {
+      "id": "first",
+      "areaId": "players",
+      "text": {
+        "en": "Roll one die each: the highest goes first.",
+        "it": "Tirate un dado a testa: inizia chi fa il numero più alto."
+      },
+      "components": ["dice"],
+      "ruleRefs": ["first-player"]
+    }
+  ]
+}
