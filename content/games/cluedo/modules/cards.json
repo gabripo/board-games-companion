@@ -1,0 +1,53 @@
+{
+  "id": "cards",
+  "kind": "cards",
+  "title": {
+    "en": "The cards",
+    "it": "Le carte"
+  },
+  "ruleRefs": ["solution", "deal", "clue-cards"],
+  "decks": [
+    {
+      "id": "case",
+      "name": {
+        "en": "Case cards",
+        "it": "Carte del caso"
+      },
+      "count": 21,
+      "composition": [
+        {
+          "id": "characters",
+          "label": {
+            "en": "Characters",
+            "it": "Personaggi"
+          },
+          "count": 6
+        },
+        {
+          "id": "weapons",
+          "label": {
+            "en": "Weapons",
+            "it": "Armi"
+          },
+          "count": 6
+        },
+        {
+          "id": "rooms",
+          "label": {
+            "en": "Rooms",
+            "it": "Stanze"
+          },
+          "count": 9
+        }
+      ]
+    },
+    {
+      "id": "clue",
+      "name": {
+        "en": "Clue cards",
+        "it": "Carte Indizio"
+      },
+      "count": 29
+    }
+  ]
+}

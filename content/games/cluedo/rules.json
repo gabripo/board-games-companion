@@ -1,0 +1,909 @@
+[
+  {
+    "id": "objective",
+    "topics": ["accusations"],
+    "summary": {
+      "en": "Work out who killed Boddy Black, with which weapon and in which room, and be first to make the right accusation.",
+      "it": "Scopri chi ha ucciso Boddy Black, con quale arma e in quale stanza, e fai per primo l'accusa giusta."
+    },
+    "detail": {
+      "en": "One character, one weapon and one room are hidden in the envelope: 324 possible solutions. Every card you see, in your hand or shown to you, is not in the envelope.",
+      "it": "Nella busta ci sono un personaggio, un'arma e una stanza: 324 soluzioni possibili. Ogni carta che vedi, in mano tua o mostrata da altri, non è nella busta."
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 1
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 2
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "suspects-weapons"
+      },
+      {
+        "sceneId": "rooms"
+      }
+    ]
+  },
+  {
+    "id": "tokens-setup",
+    "topics": ["setup"],
+    "summary": {
+      "en": "Put all six characters on their coloured start spaces, even with fewer players, and each weapon in a different random room.",
+      "it": "Mettete tutti e sei i personaggi sulle caselle iniziali del loro colore, anche se siete di meno, e ogni arma in una stanza diversa a caso."
+    },
+    "detail": {
+      "en": "Everyone picks a character to play. Yours can be the murderer: the character you move tells nobody anything.",
+      "it": "Ognuno sceglie un personaggio. Anche il tuo può essere l'assassino: il personaggio che muovi non dice nulla a nessuno."
+    },
+    "appliesTo": {
+      "components": ["character-tokens", "weapon-tokens"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 3
+      },
+      {
+        "kind": "time",
+        "sourceId": "wip-video",
+        "tStart": 385,
+        "tEnd": 428
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "board"
+      }
+    ],
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 62,
+        "end": 221,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "solution",
+    "topics": ["setup"],
+    "summary": {
+      "en": "Shuffle characters, weapons and rooms as three separate decks; without looking, put the top card of each in the envelope.",
+      "it": "Mescolate personaggi, armi e stanze in tre mazzi separati; senza guardare, mettete nella busta la prima carta di ciascuno."
+    },
+    "detail": {
+      "en": "The envelope goes in the centre of the board and stays shut until someone accuses.",
+      "it": "La busta va al centro del tabellone e resta chiusa finché qualcuno non fa un'accusa."
+    },
+    "appliesTo": {
+      "components": ["case-cards", "envelope"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 3
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "rooms",
+        "hotspotId": "envelope"
+      }
+    ]
+  },
+  {
+    "id": "deal",
+    "topics": ["setup"],
+    "summary": {
+      "en": "Shuffle the other 18 cards together and deal them all out. Uneven hands are fine.",
+      "it": "Mescolate insieme le altre 18 carte e distribuitele tutte. Va bene se qualcuno ne ha una in più."
+    },
+    "detail": {
+      "en": "3 players: 6 each. 4 players: 5, 5, 4, 4. 5 players: 4, 4, 4, 3, 3. 6 players: 3 each. Two players: see the two-player rule.",
+      "it": "3 giocatori: 6 a testa. 4 giocatori: 5, 5, 4, 4. 5 giocatori: 4, 4, 4, 3, 3. 6 giocatori: 3 a testa. In due: vedi la regola per due giocatori."
+    },
+    "appliesTo": {
+      "components": ["case-cards"],
+      "modules": ["cards"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 4
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "notes",
+    "topics": ["setup", "tips"],
+    "summary": {
+      "en": "Secretly mark the cards in your hand on your sheet: they can't be in the envelope. Mark each new card you see.",
+      "it": "Segna in segreto sul tuo foglio le carte che hai in mano: non possono essere nella busta. Segna ogni nuova carta che vedi."
+    },
+    "detail": {
+      "en": "The sheet has a column per player. The booklet suggests marking both your first column and the column of the player who showed the card.",
+      "it": "Il foglio ha una colonna per giocatore. Il regolamento suggerisce di segnare la tua prima colonna e quella di chi ti ha mostrato la carta."
+    },
+    "appliesTo": {
+      "flowNodes": ["mark-sheet"],
+      "components": ["notepad"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 4
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "notepad"
+      }
+    ],
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 478,
+        "end": 527,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "first-player",
+    "topics": ["setup"],
+    "summary": {
+      "en": "Everyone rolls one die to see who goes first. Play then passes to the left.",
+      "it": "Ognuno tira un dado per vedere chi inizia. Poi si gioca verso sinistra."
+    },
+    "detail": {
+      "en": "The booklet doesn't say which roll wins; play it as highest first, re-rolling ties.",
+      "it": "Il regolamento non dice quale tiro vince: inizia il più alto, e in caso di parità si ritira."
+    },
+    "appliesTo": {
+      "flowNodes": ["turns"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      },
+      {
+        "kind": "time",
+        "sourceId": "wip-video",
+        "tStart": 221,
+        "tEnd": 265
+      }
+    ],
+    "conflicts": [
+      {
+        "claim": {
+          "en": "Miss Scarlett always starts.",
+          "it": "Inizia sempre Miss Scarlett."
+        },
+        "citation": {
+          "kind": "page",
+          "sourceId": "rulebook-2015",
+          "page": 3
+        },
+        "resolution": {
+          "en": "That is the previous edition. The 2023 booklet uses a die roll.",
+          "it": "Vale per l'edizione precedente. Il regolamento 2023 usa il tiro di un dado."
+        }
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "turn",
+    "topics": ["movement"],
+    "summary": {
+      "en": "On your turn: roll both dice, move (or stay, or take a secret passage), then make a suggestion if you are in a room.",
+      "it": "Nel tuo turno: tira i due dadi, muoviti (o resta, o usa un passaggio segreto), poi fai un'ipotesi se sei in una stanza."
+    },
+    "detail": {
+      "en": "Afterwards you may also make your one accusation. Ending in a corridor means no suggestion.",
+      "it": "Dopo puoi anche fare la tua unica accusa. Se finisci in un corridoio non fai ipotesi."
+    },
+    "appliesTo": {
+      "flowNodes": ["turns", "roll", "move"],
+      "modules": ["your-turn"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 560,
+        "end": 589,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "movement",
+    "topics": ["movement"],
+    "summary": {
+      "en": "Move up to the total rolled, horizontally or vertically, never diagonally. A magnifying glass counts as 1.",
+      "it": "Muoviti fino al totale dei dadi, in orizzontale o verticale, mai in diagonale. La lente vale 1."
+    },
+    "detail": {
+      "en": "You may change direction, but not use the same square twice in a turn.",
+      "it": "Puoi cambiare direzione, ma non passare due volte sulla stessa casella nello stesso turno."
+    },
+    "appliesTo": {
+      "flowNodes": ["walk"],
+      "components": ["dice"],
+      "modules": ["dice"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 277,
+        "end": 300,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "blocked",
+    "topics": ["movement"],
+    "summary": {
+      "en": "You can't land on or pass through a square with another character on it, and that includes doorways.",
+      "it": "Non puoi fermarti né passare su una casella occupata da un altro personaggio, porte comprese."
+    },
+    "detail": {
+      "en": "Inside rooms there is no limit: any number of characters and weapons fit.",
+      "it": "Nelle stanze non c'è limite: ci stanno quanti personaggi e armi volete."
+    },
+    "appliesTo": {
+      "flowNodes": ["walk"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "enter-room",
+    "topics": ["movement"],
+    "summary": {
+      "en": "Enter a room through any free doorway. You don't need an exact roll, and your move ends there.",
+      "it": "Entra in una stanza da una porta libera. Non serve il numero esatto e il movimento finisce lì."
+    },
+    "detail": {
+      "en": "You can't leave a room and go back into it in the same turn.",
+      "it": "Non puoi uscire da una stanza e rientrarci nello stesso turno."
+    },
+    "appliesTo": {
+      "flowNodes": ["walk"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      },
+      {
+        "kind": "time",
+        "sourceId": "wip-video",
+        "tStart": 300,
+        "tEnd": 346
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "rooms"
+      }
+    ],
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 300,
+        "end": 346,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "stay-in-room",
+    "topics": ["movement"],
+    "summary": {
+      "en": "If you start your turn in a room you may stay there and make another suggestion.",
+      "it": "Se inizi il turno in una stanza puoi restarci e fare un'altra ipotesi."
+    },
+    "detail": {
+      "en": "It works however you got there, also if someone else's suggestion moved you in.",
+      "it": "Vale comunque tu ci sia arrivato, anche se ti ci ha spostato l'ipotesi di un altro."
+    },
+    "appliesTo": {
+      "flowNodes": ["stay"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "conflicts": [
+      {
+        "claim": {
+          "en": "You may only stay and suggest if another player's suggestion moved you there.",
+          "it": "Puoi restare e fare un'ipotesi solo se ti ha spostato lì un altro giocatore."
+        },
+        "citation": {
+          "kind": "url",
+          "sourceId": "german-rules"
+        },
+        "resolution": {
+          "en": "A rule of some older sets. The 2023 booklet lets anyone who starts in a room stay.",
+          "it": "Regola di alcune vecchie edizioni. Il regolamento 2023 lo permette a chiunque inizi in una stanza."
+        }
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 375,
+        "end": 385,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "secret-passages",
+    "topics": ["movement"],
+    "summary": {
+      "en": "From a corner room you can use its secret passage to the opposite corner: Kitchen–Study, Conservatory–Lounge.",
+      "it": "Da una stanza d'angolo puoi usare il passaggio segreto verso l'angolo opposto: Cucina–Studio, Serra–Salotto."
+    },
+    "detail": {
+      "en": "It replaces walking, and you can suggest at once in the new room. Still roll first: a magnifying glass gives you a Clue card.",
+      "it": "Sostituisce il movimento a piedi e puoi fare subito un'ipotesi nella nuova stanza. Tira comunque prima i dadi: con la lente peschi una carta Indizio."
+    },
+    "appliesTo": {
+      "flowNodes": ["passage"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-2015",
+        "page": 5
+      }
+    ],
+    "confidence": "high",
+    "sceneRefs": [
+      {
+        "sceneId": "rooms"
+      }
+    ],
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 346,
+        "end": 375,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "clue-cards",
+    "topics": ["clue-cards"],
+    "summary": {
+      "en": "Rolled a magnifying glass? Draw one Clue card, read it aloud and do what it says, then put it under the deck.",
+      "it": "È uscita la lente? Pesca una carta Indizio, leggila ad alta voce e fai ciò che dice, poi mettila sotto il mazzo."
+    },
+    "detail": {
+      "en": "Only one card even if both dice show it. Cards may, for example, make a player reveal a card: everyone marks it, then it goes back to its owner's hand.",
+      "it": "Una sola carta anche se la mostrano entrambi i dadi. Le carte possono, per esempio, far rivelare una carta a un giocatore: tutti la segnano, poi torna in mano al proprietario."
+    },
+    "appliesTo": {
+      "flowNodes": ["clue-card"],
+      "components": ["clue-cards", "dice"],
+      "modules": ["dice", "cards"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "conflicts": [
+      {
+        "claim": {
+          "en": "Two magnifying glasses mean two Clue cards.",
+          "it": "Due lenti fanno pescare due carte Indizio."
+        },
+        "citation": {
+          "kind": "page",
+          "sourceId": "rulebook-2015",
+          "page": 3
+        },
+        "resolution": {
+          "en": "Previous edition. In the 2023 booklet it is one card at most.",
+          "it": "Edizione precedente. Nel regolamento 2023 è al massimo una."
+        }
+      },
+      {
+        "claim": {
+          "en": "Clue cards are an optional mode you add to the base game.",
+          "it": "Le carte Indizio sono una modalità facoltativa da aggiungere al gioco base."
+        },
+        "citation": {
+          "kind": "time",
+          "sourceId": "wip-video",
+          "tStart": 675,
+          "tEnd": 725
+        },
+        "resolution": {
+          "en": "The 2023 booklet includes them in the normal setup. Playing without them is offered here as a variant.",
+          "it": "Il regolamento 2023 le include nella preparazione normale. Giocare senza è proposto qui come variante."
+        }
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 675,
+        "end": 725,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "no-clue-cards",
+    "topics": ["clue-cards"],
+    "summary": {
+      "en": "Classic game: leave out the Clue cards. A magnifying glass just counts as 1.",
+      "it": "Gioco classico: togliete le carte Indizio. La lente vale solo 1."
+    },
+    "detail": {
+      "en": "Official in the previous edition; the 2023 booklet doesn't mention it, but nothing else changes.",
+      "it": "Ufficiale nell'edizione precedente; il regolamento 2023 non ne parla, ma non cambia altro."
+    },
+    "appliesTo": {
+      "components": ["clue-cards"]
+    },
+    "conditions": {
+      "variants": ["no-clue-cards"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-2015",
+        "page": 2
+      },
+      {
+        "kind": "time",
+        "sourceId": "wip-video",
+        "tStart": 675,
+        "tEnd": 690
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "suggestion",
+    "topics": ["suggestions"],
+    "summary": {
+      "en": "In a room, suggest any character, any weapon and the room you are in.",
+      "it": "In una stanza, fai un'ipotesi: un personaggio, un'arma e la stanza in cui ti trovi."
+    },
+    "detail": {
+      "en": "You may name yourself and cards from your own hand. To ask about another room you must go there.",
+      "it": "Puoi nominare te stesso e carte che hai in mano. Per chiedere di un'altra stanza devi andarci."
+    },
+    "appliesTo": {
+      "flowNodes": ["suggest"],
+      "modules": ["your-turn"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 385,
+        "end": 428,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "move-suggested",
+    "topics": ["suggestions"],
+    "summary": {
+      "en": "Move the named character and weapon into your room. They stay there afterwards.",
+      "it": "Sposta il personaggio e l'arma nominati nella tua stanza. Poi restano lì."
+    },
+    "detail": {
+      "en": "This works on other players' characters too: handy for pulling a rival away from a door.",
+      "it": "Vale anche per i personaggi degli altri: utile per allontanare un rivale da una porta."
+    },
+    "appliesTo": {
+      "flowNodes": ["bring-tokens"],
+      "components": ["character-tokens", "weapon-tokens"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "show-card",
+    "topics": ["suggestions"],
+    "summary": {
+      "en": "Starting on your left, the first player who has any of the named cards must secretly show you one.",
+      "it": "Partendo dalla tua sinistra, il primo giocatore che ha una delle carte nominate deve mostrartene una in segreto."
+    },
+    "detail": {
+      "en": "With several matching cards, they choose which. As soon as one card is shown, nobody else answers.",
+      "it": "Se ne ha più di una sceglie quale. Appena viene mostrata una carta, gli altri non rispondono più."
+    },
+    "appliesTo": {
+      "flowNodes": ["answer"],
+      "components": ["case-cards"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 428,
+        "end": 478,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "no-card",
+    "topics": ["suggestions"],
+    "summary": {
+      "en": "Nobody can show a card? Then each named card is either in your own hand or in the envelope.",
+      "it": "Nessuno può mostrare una carta? Allora ogni carta nominata è nella tua mano o nella busta."
+    },
+    "detail": {
+      "en": "With two players or teams it could also be one of the four cards lying in rooms.",
+      "it": "In due o a squadre potrebbe anche essere una delle quattro carte nelle stanze."
+    },
+    "appliesTo": {
+      "flowNodes": ["answer"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 5
+      },
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "accusation",
+    "topics": ["accusations"],
+    "summary": {
+      "en": "Once per game, on your turn and while in a room, you may accuse: name a character, a weapon and any room.",
+      "it": "Una sola volta a partita, nel tuo turno e mentre sei in una stanza, puoi fare un'accusa: un personaggio, un'arma e una stanza qualsiasi."
+    },
+    "detail": {
+      "en": "You can do it straight after your suggestion. The room doesn't have to be the one you're in. Then look in the envelope without showing anyone.",
+      "it": "Puoi farla subito dopo la tua ipotesi. La stanza non deve essere quella in cui sei. Poi guarda nella busta senza mostrarla a nessuno."
+    },
+    "appliesTo": {
+      "flowNodes": ["accuse"],
+      "components": ["envelope"],
+      "modules": ["your-turn"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "conflicts": [
+      {
+        "claim": {
+          "en": "You must be in the room you name in the accusation.",
+          "it": "Devi essere nella stanza che nomini nell'accusa."
+        },
+        "citation": {
+          "kind": "url",
+          "sourceId": "german-rules"
+        },
+        "resolution": {
+          "en": "Older editions only. In 2023 any room will do.",
+          "it": "Solo in vecchie edizioni. Nel 2023 va bene qualsiasi stanza."
+        }
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 589,
+        "end": 627,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "accusation-right",
+    "topics": ["accusations"],
+    "summary": {
+      "en": "All three right: show the cards, you win!",
+      "it": "Tutte e tre giuste: mostra le carte, hai vinto!"
+    },
+    "appliesTo": {
+      "flowNodes": ["right"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 627,
+        "end": 662,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "accusation-wrong",
+    "topics": ["accusations"],
+    "summary": {
+      "en": "Any card wrong: put them back unseen. You take no more turns, but must keep showing cards.",
+      "it": "Anche una sola sbagliata: rimettile nella busta senza farle vedere. Non fai più turni, ma devi continuare a mostrare le carte."
+    },
+    "detail": {
+      "en": "You still answer suggestions and Clue cards, and never say what was in the envelope.",
+      "it": "Rispondi ancora alle ipotesi e alle carte Indizio, e non dire mai cosa c'era nella busta."
+    },
+    "appliesTo": {
+      "flowNodes": ["wrong"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "nobody-wins",
+    "topics": ["accusations"],
+    "summary": {
+      "en": "If every accusation is wrong, the murderer gets away and nobody wins.",
+      "it": "Se tutte le accuse sono sbagliate, l'assassino la fa franca e nessuno vince."
+    },
+    "appliesTo": {
+      "flowNodes": ["turns"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "two-player-setup",
+    "topics": ["two-players", "setup"],
+    "summary": {
+      "en": "With two players, after filling the envelope put 4 of the other 18 cards face down in four different rooms, then deal 7 each.",
+      "it": "In due, dopo aver riempito la busta mettete 4 delle altre 18 carte coperte in quattro stanze diverse, poi distribuitene 7 a testa."
+    },
+    "detail": {
+      "en": "Want a quicker game? Use the four corner rooms.",
+      "it": "Volete una partita più veloce? Usate le quattro stanze d'angolo."
+    },
+    "conditions": {
+      "playerCount": [2]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 725,
+        "end": 765,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "room-cards",
+    "topics": ["two-players"],
+    "summary": {
+      "en": "With two players, entering a room that holds a card lets you look at it secretly and mark it, before you suggest.",
+      "it": "In due, se entri in una stanza con una carta la guardi in segreto e la segni, prima di fare l'ipotesi."
+    },
+    "detail": {
+      "en": "Leave it face down in the room for your opponent to find.",
+      "it": "Lasciala coperta nella stanza: la può trovare anche l'avversario."
+    },
+    "appliesTo": {
+      "flowNodes": ["peek"]
+    },
+    "conditions": {
+      "playerCount": [2]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high",
+    "clips": [
+      {
+        "videoId": "Vib1LsK4Ln4",
+        "start": 765,
+        "end": 775,
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": "teams",
+    "topics": ["two-players"],
+    "summary": {
+      "en": "You can also play as two teams, using the two-player rules: 4 cards in rooms, the rest shared between the teams.",
+      "it": "Potete anche giocare in due squadre, con le regole per due: 4 carte nelle stanze, le altre divise tra le squadre."
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "tip-probe",
+    "topics": ["tips"],
+    "summary": {
+      "en": "Name one or two cards you hold: if anyone answers, you know it's the card you were asking about.",
+      "it": "Nomina una o due carte che hai in mano: se qualcuno risponde, sai che è proprio la carta che cercavi."
+    },
+    "detail": {
+      "en": "It also hides from the others what you really want to know.",
+      "it": "In più nascondi agli altri cosa vuoi sapere davvero."
+    },
+    "appliesTo": {
+      "flowNodes": ["suggest"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "tip-listen",
+    "topics": ["tips"],
+    "summary": {
+      "en": "Take notes on other players' turns too: who couldn't answer, and who showed something.",
+      "it": "Prendi appunti anche nei turni degli altri: chi non ha potuto rispondere e chi ha mostrato qualcosa."
+    },
+    "detail": {
+      "en": "If Anna shows a card for Plum, rope and Kitchen, and you later learn she has neither Plum nor the rope, she holds the Kitchen.",
+      "it": "Se Anna mostra una carta per Plum, corda e Cucina e poi scopri che non ha né Plum né la corda, ha la Cucina."
+    },
+    "appliesTo": {
+      "flowNodes": ["answer"]
+    },
+    "citations": [
+      {
+        "kind": "page",
+        "sourceId": "rulebook-en",
+        "page": 6
+      },
+      {
+        "kind": "url",
+        "sourceId": "playiro-it"
+      }
+    ],
+    "confidence": "medium"
+  }
+]

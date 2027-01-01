@@ -1,0 +1,258 @@
+{
+  "overview": {
+    "pitch": {
+      "en": "The classic whodunit: walk through Tudor Mansion, test your theories on the others and rule out suspects, weapons and rooms.",
+      "it": "Il giallo per eccellenza: gira per Villa Tudor, metti alla prova le tue teorie con gli altri ed escludi sospettati, armi e stanze."
+    },
+    "goal": {
+      "en": "Find out which three cards are in the envelope: murderer, weapon and room.",
+      "it": "Scoprire quali tre carte sono nella busta: assassino, arma e stanza."
+    },
+    "howToWin": {
+      "en": "Be the first to make a correct accusation. You only get one.",
+      "it": "Fai per primo l'accusa giusta. Ne hai una sola."
+    }
+  },
+  "coreLoop": {
+    "en": "Roll, get to a room, suggest who, what and where, see a card, cross it off. When only one of each is left, accuse.",
+    "it": "Tira, raggiungi una stanza, ipotizza chi, con cosa e dove, guarda una carta, escludila. Quando ne resta una per tipo, accusa."
+  },
+  "misconceptions": [
+    {
+      "id": "exact-roll",
+      "myth": {
+        "en": "You need the exact number to enter a room.",
+        "it": "Per entrare in una stanza serve il numero esatto."
+      },
+      "rule": {
+        "en": "No: any roll that gets you to the door is enough, spare steps are lost.",
+        "it": "No: basta arrivare alla porta, i passi che avanzano si perdono."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["enter-room"]
+    },
+    {
+      "id": "must-leave",
+      "myth": {
+        "en": "You have to leave a room before suggesting there again.",
+        "it": "Devi uscire da una stanza prima di rifare un'ipotesi lì."
+      },
+      "rule": {
+        "en": "No: in the 2023 rules you can simply stay and suggest again.",
+        "it": "No: con le regole 2023 puoi restare e fare un'altra ipotesi."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["stay-in-room"]
+    },
+    {
+      "id": "everyone-shows",
+      "myth": {
+        "en": "Everybody with a matching card shows one.",
+        "it": "Tutti quelli che hanno una carta nominata la mostrano."
+      },
+      "rule": {
+        "en": "Only the first player to your left who can. Then it stops.",
+        "it": "Solo il primo alla tua sinistra che può. Poi ci si ferma."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["show-card"]
+    },
+    {
+      "id": "accuse-in-room",
+      "myth": {
+        "en": "You must accuse from the room of the crime.",
+        "it": "Devi fare l'accusa nella stanza del delitto."
+      },
+      "rule": {
+        "en": "You need to be in a room, but it can be any room.",
+        "it": "Devi essere in una stanza, ma va bene una qualsiasi."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 6
+        }
+      ],
+      "ruleRefs": ["accusation"]
+    },
+    {
+      "id": "two-lenses",
+      "myth": {
+        "en": "Two magnifying glasses mean two Clue cards.",
+        "it": "Con due lenti peschi due carte Indizio."
+      },
+      "rule": {
+        "en": "Only one in the 2023 edition; it was two in the edition before.",
+        "it": "Solo una nell'edizione 2023; erano due in quella precedente."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        },
+        {
+          "kind": "page",
+          "sourceId": "rulebook-2015",
+          "page": 3
+        }
+      ],
+      "ruleRefs": ["clue-cards"]
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "own-character",
+      "question": {
+        "en": "Can my own character be the murderer?",
+        "it": "Il mio personaggio può essere l'assassino?"
+      },
+      "answer": {
+        "en": "Yes. Your character has nothing to do with the cards, and you can name yourself in suggestions and accusations.",
+        "it": "Sì. Il tuo personaggio non c'entra con le carte, e puoi nominare te stesso in ipotesi e accuse."
+      },
+      "citations": [
+        {
+          "kind": "time",
+          "sourceId": "wip-video",
+          "tStart": 385,
+          "tEnd": 428
+        },
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["suggestion", "tokens-setup"]
+    },
+    {
+      "id": "pulled-away",
+      "question": {
+        "en": "Someone's suggestion moved me to another room. Do I go back?",
+        "it": "L'ipotesi di un altro mi ha spostato in un'altra stanza. Torno indietro?"
+      },
+      "answer": {
+        "en": "No, you stay there. On your turn you can suggest from that room without moving, or leave.",
+        "it": "No, resti lì. Nel tuo turno puoi fare un'ipotesi da quella stanza senza muoverti, oppure uscire."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["move-suggested", "stay-in-room"]
+    },
+    {
+      "id": "nobody-shows",
+      "question": {
+        "en": "Nobody showed me a card. Have I solved it?",
+        "it": "Nessuno mi ha mostrato una carta. Ho risolto il caso?"
+      },
+      "answer": {
+        "en": "Only if none of the three is in your own hand. With two players, one could also be lying in a room.",
+        "it": "Solo se nessuna delle tre è nella tua mano. In due, una potrebbe anche essere in una stanza."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        },
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 6
+        }
+      ],
+      "ruleRefs": ["no-card", "room-cards"]
+    },
+    {
+      "id": "missed-card",
+      "question": {
+        "en": "Someone realises they should have shown a card. What now?",
+        "it": "Qualcuno si accorge che avrebbe dovuto mostrare una carta. Che si fa?"
+      },
+      "answer": {
+        "en": "The booklet doesn't cover it. A fair house rule: they show it to the player who suggested as soon as they notice, and say that they did.",
+        "it": "Il regolamento non ne parla. Una regola della casa equa: la mostra a chi ha fatto l'ipotesi appena se ne accorge, e lo dice a tutti."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 5
+        }
+      ],
+      "ruleRefs": ["show-card"]
+    },
+    {
+      "id": "after-wrong",
+      "question": {
+        "en": "I accused wrongly. What do I do now?",
+        "it": "Ho sbagliato l'accusa. Che faccio adesso?"
+      },
+      "answer": {
+        "en": "No more turns, but you still show cards for suggestions and Clue cards. Keep the solution to yourself.",
+        "it": "Niente più turni, ma mostri ancora le carte per ipotesi e carte Indizio. Tieni per te la soluzione."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-en",
+          "page": 6
+        }
+      ],
+      "ruleRefs": ["accusation-wrong"]
+    },
+    {
+      "id": "other-edition",
+      "question": {
+        "en": "We have an older box. What changes?",
+        "it": "Abbiamo una scatola più vecchia. Cosa cambia?"
+      },
+      "answer": {
+        "en": "In the edition before (Dr Orchid instead of Chef White) Miss Scarlett starts and two magnifying glasses give two Clue cards. Even older sets have no Clue cards.",
+        "it": "Nell'edizione precedente (Dottoressa Orchid al posto di Chef White) inizia Miss Scarlett e due lenti danno due carte Indizio. Le scatole ancora più vecchie non hanno carte Indizio."
+      },
+      "citations": [
+        {
+          "kind": "page",
+          "sourceId": "rulebook-2015",
+          "page": 2
+        },
+        {
+          "kind": "page",
+          "sourceId": "rulebook-2015",
+          "page": 3
+        },
+        {
+          "kind": "url",
+          "sourceId": "seriamente-nerd"
+        }
+      ],
+      "ruleRefs": ["first-player", "clue-cards"]
+    }
+  ]
+}

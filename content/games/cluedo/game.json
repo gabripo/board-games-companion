@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 3,
+  "id": "cluedo",
+  "meta": {
+    "title": {
+      "en": "Cluedo (Clue)",
+      "it": "Cluedo"
+    },
+    "publisher": "Hasbro",
+    "year": 1949,
+    "designers": ["Anthony E. Pratt"],
+    "bggId": 1294
+  },
+  "classification": {
+    "turnModel": "sequential",
+    "interaction": "competitive",
+    "mechanics": ["deduction", "dice-rolling", "hand-management"],
+    "playerCount": {
+      "min": 2,
+      "max": 6,
+      "best": [3, 4, 5]
+    },
+    "playtimeMinutes": {
+      "min": 30,
+      "max": 60
+    },
+    "complexity": 1,
+    "minAge": 8
+  },
+  "sources": [
+    {
+      "id": "rulebook-en",
+      "type": "pdf",
+      "title": "Clue / Cluedo – Instructions (Hasbro, 2023, F6420)",
+      "lang": "en",
+      "official": true,
+      "url": "https://instructions.hasbro.com/en-us/instruction/f6420-clue-board-game",
+      "edition": "2023 edition (F6420); pages are the booklet's printed page numbers, p. 1 is also used for the contents on the cover"
+    },
+    {
+      "id": "rulebook-2015",
+      "type": "pdf",
+      "title": "Clue: The Classic Mystery Game – Instructions (Hasbro, 2015, 38712)",
+      "lang": "en",
+      "official": true,
+      "url": "https://instructions.hasbro.com/it-it/instruction/clue-the-classic-mystery-game",
+      "edition": "Previous edition (Dr Orchid); pages are PDF pages"
+    },
+    {
+      "id": "wip-video",
+      "type": "video",
+      "title": "How to Play Clue (Watch It Played)",
+      "lang": "en",
+      "official": false,
+      "videoId": "Vib1LsK4Ln4",
+      "channel": "Watch It Played"
+    },
+    {
+      "id": "seriamente-nerd",
+      "type": "web",
+      "title": "Seriamente Nerd — Cluedo: tutte le versioni",
+      "lang": "it",
+      "official": false,
+      "url": "https://www.seriamentenerd.it/giochi-da-tavolo/cluedo-versioni/"
+    },
+    {
+      "id": "german-rules",
+      "type": "web",
+      "title": "Spielstrategen — Cluedo Regeln (edition comparison)",
+      "lang": "other",
+      "official": false,
+      "url": "https://spielstrategen.de/spiele/cluedo/regeln/"
+    },
+    {
+      "id": "playiro-it",
+      "type": "web",
+      "title": "Playiro — Regole Cluedo",
+      "lang": "it",
+      "official": false,
+      "url": "https://www.playiro.com/it/giochi-da-tavolo/regole-cluedo"
+    }
+  ],
+  "components": [
+    {
+      "id": "board",
+      "type": "board",
+      "quantity": 1,
+      "name": {
+        "en": "Game board",
+        "it": "Tabellone"
+      },
+      "description": {
+        "en": "Tudor Mansion: nine rooms, corridors and two secret passages.",
+        "it": "Villa Tudor: nove stanze, corridoi e due passaggi segreti."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "board"
+        },
+        {
+          "sceneId": "rooms"
+        }
+      ]
+    },
+    {
+      "id": "character-tokens",
+      "type": "token",
+      "quantity": 6,
+      "name": {
+        "en": "Character tokens",
+        "it": "Pedine dei personaggi"
+      },
+      "description": {
+        "en": "Scarlett (red), Mustard (yellow), Green (green), Peacock (blue), Plum (purple), White (white).",
+        "it": "Scarlett (rosso), Mustard (giallo), Green (verde), Peacock (blu), Plum (viola), White (bianco)."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "suspects-weapons"
+        }
+      ]
+    },
+    {
+      "id": "weapon-tokens",
+      "type": "token",
+      "quantity": 6,
+      "name": {
+        "en": "Weapon tokens",
+        "it": "Armi in miniatura"
+      },
+      "description": {
+        "en": "Candlestick, dagger, lead pipe, revolver, rope, wrench.",
+        "it": "Candeliere, pugnale, tubo di piombo, pistola, corda, chiave inglese."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "suspects-weapons"
+        }
+      ]
+    },
+    {
+      "id": "case-cards",
+      "type": "card",
+      "quantity": 21,
+      "name": {
+        "en": "Character, weapon and room cards",
+        "it": "Carte personaggio, arma e stanza"
+      },
+      "description": {
+        "en": "6 characters, 6 weapons, 9 rooms: three of them are the solution.",
+        "it": "6 personaggi, 6 armi, 9 stanze: tre di queste sono la soluzione."
+      }
+    },
+    {
+      "id": "clue-cards",
+      "type": "card",
+      "quantity": 29,
+      "name": {
+        "en": "Clue cards",
+        "it": "Carte Indizio"
+      },
+      "description": {
+        "en": "Drawn when a die shows the magnifying glass.",
+        "it": "Si pescano quando un dado mostra la lente d'ingrandimento."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "board",
+          "hotspotId": "clue-deck"
+        }
+      ]
+    },
+    {
+      "id": "envelope",
+      "type": "other",
+      "quantity": 1,
+      "name": {
+        "en": "Solution envelope",
+        "it": "Busta della soluzione"
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "rooms",
+          "hotspotId": "envelope"
+        }
+      ]
+    },
+    {
+      "id": "notepad",
+      "type": "sheet",
+      "quantity": 1,
+      "name": {
+        "en": "Detective notepad",
+        "it": "Taccuino"
+      },
+      "description": {
+        "en": "One sheet each. Pens are not included.",
+        "it": "Un foglio a testa. Le penne non sono incluse."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "notepad"
+        }
+      ]
+    },
+    {
+      "id": "dice",
+      "type": "die",
+      "quantity": 2,
+      "name": {
+        "en": "Dice",
+        "it": "Dadi"
+      },
+      "description": {
+        "en": "A magnifying glass takes the place of the 1.",
+        "it": "Una lente d'ingrandimento sostituisce l'1."
+      },
+      "sceneRefs": [
+        {
+          "sceneId": "board",
+          "hotspotId": "dice"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "no-clue-cards",
+      "kind": "variant",
+      "name": {
+        "en": "Classic: no Clue cards",
+        "it": "Classico: senza carte Indizio"
+      },
+      "description": {
+        "en": "Leave the 29 Clue cards in the box: a magnifying glass is simply a 1.",
+        "it": "Lasciate le 29 carte Indizio nella scatola: la lente vale semplicemente 1."
+      }
+    }
+  ],
+  "expansions": [],
+  "topics": [
+    {
+      "id": "setup",
+      "name": {
+        "en": "Setup",
+        "it": "Preparazione"
+      }
+    },
+    {
+      "id": "movement",
+      "name": {
+        "en": "Movement",
+        "it": "Movimento"
+      }
+    },
+    {
+      "id": "suggestions",
+      "name": {
+        "en": "Suggestions",
+        "it": "Ipotesi"
+      }
+    },
+    {
+      "id": "clue-cards",
+      "name": {
+        "en": "Clue cards",
+        "it": "Carte Indizio"
+      }
+    },
+    {
+      "id": "accusations",
+      "name": {
+        "en": "Accusation & winning",
+        "it": "Accusa e vittoria"
+      }
+    },
+    {
+      "id": "two-players",
+      "name": {
+        "en": "Two players & teams",
+        "it": "Due giocatori e squadre"
+      }
+    },
+    {
+      "id": "tips",
+      "name": {
+        "en": "Detective tips",
+        "it": "Consigli da detective"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "id": "suggestion",
+      "term": {
+        "en": "Suggestion",
+        "it": "Ipotesi"
+      },
+      "definition": {
+        "en": "Name a character, a weapon and the room you are in, to make others show you a card.",
+        "it": "Nomina un personaggio, un'arma e la stanza in cui sei, per farti mostrare una carta."
+      },
+      "aliases": {
+        "en": ["guess"],
+        "it": ["supposizione"]
+      },
+      "ruleRefs": ["suggestion"]
+    },
+    {
+      "id": "accusation",
+      "term": {
+        "en": "Accusation",
+        "it": "Accusa"
+      },
+      "definition": {
+        "en": "Your one attempt at the solution. Get it wrong and you take no more turns.",
+        "it": "Il tuo unico tentativo di dare la soluzione. Se sbagli non fai più turni."
+      },
+      "aliases": {
+        "en": [],
+        "it": ["soluzione"]
+      },
+      "ruleRefs": ["accusation"]
+    },
+    {
+      "id": "disprove",
+      "term": {
+        "en": "Disprove",
+        "it": "Smentire"
+      },
+      "definition": {
+        "en": "Secretly show one of the named cards to whoever made the suggestion.",
+        "it": "Mostrare in segreto una delle carte nominate a chi ha fatto l'ipotesi."
+      },
+      "aliases": {
+        "en": ["show a card", "refute"],
+        "it": ["confutare", "mostrare una carta"]
+      },
+      "ruleRefs": ["show-card"]
+    },
+    {
+      "id": "clue-card",
+      "term": {
+        "en": "Clue card",
+        "it": "Carta Indizio"
+      },
+      "definition": {
+        "en": "Card drawn when you roll a magnifying glass: read it aloud and do what it says.",
+        "it": "Carta che peschi quando esce la lente: leggila ad alta voce e fai ciò che dice."
+      },
+      "aliases": {
+        "en": ["intrigue card", "bonus card"],
+        "it": ["carte indizi", "carta intrigo"]
+      },
+      "ruleRefs": ["clue-cards"]
+    },
+    {
+      "id": "magnifying-glass",
+      "term": {
+        "en": "Magnifying glass",
+        "it": "Lente d'ingrandimento"
+      },
+      "definition": {
+        "en": "Die face worth 1 that also makes you draw a Clue card.",
+        "it": "Faccia del dado che vale 1 e fa anche pescare una carta Indizio."
+      },
+      "aliases": {
+        "en": ["icon"],
+        "it": ["lente"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "magnifier"
+      },
+      "ruleRefs": ["clue-cards"]
+    },
+    {
+      "id": "secret-passage",
+      "term": {
+        "en": "Secret passage",
+        "it": "Passaggio segreto"
+      },
+      "definition": {
+        "en": "Links two opposite corner rooms: Kitchen–Study and Conservatory–Lounge.",
+        "it": "Collega due stanze d'angolo opposte: Cucina–Studio e Serra–Salotto."
+      },
+      "aliases": {
+        "en": ["shortcut"],
+        "it": ["scorciatoia"]
+      },
+      "ruleRefs": ["secret-passages"]
+    },
+    {
+      "id": "solution-envelope",
+      "term": {
+        "en": "Solution envelope",
+        "it": "Busta della soluzione"
+      },
+      "definition": {
+        "en": "Holds the murderer, weapon and room. It waits in the middle of the board.",
+        "it": "Contiene assassino, arma e stanza. Sta al centro del tabellone."
+      },
+      "aliases": {
+        "en": ["case file", "confidential"],
+        "it": ["busta gialla", "busta del delitto"]
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "envelope"
+      },
+      "ruleRefs": ["solution"]
+    },
+    {
+      "id": "notepad",
+      "term": {
+        "en": "Detective sheet",
+        "it": "Foglio del taccuino"
+      },
+      "definition": {
+        "en": "Your secret record of who holds what.",
+        "it": "I tuoi appunti segreti su chi ha cosa."
+      },
+      "aliases": {
+        "en": ["notepad", "notes"],
+        "it": ["blocchetto per gli appunti", "foglio degli indizi", "foglio del detective"]
+      },
+      "ruleRefs": ["notes"]
+    },
+    {
+      "id": "scarlett",
+      "term": {
+        "en": "Miss Scarlett",
+        "it": "Miss Scarlett"
+      },
+      "definition": {
+        "en": "The red character.",
+        "it": "Il personaggio rosso."
+      },
+      "aliases": {
+        "en": ["red"],
+        "it": ["Miss Scarlet", "rosso"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "scarlett"
+      }
+    },
+    {
+      "id": "mustard",
+      "term": {
+        "en": "Colonel Mustard",
+        "it": "Colonnello Mustard"
+      },
+      "definition": {
+        "en": "The yellow character.",
+        "it": "Il personaggio giallo."
+      },
+      "aliases": {
+        "en": ["yellow"],
+        "it": ["giallo"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "mustard"
+      }
+    },
+    {
+      "id": "green",
+      "term": {
+        "en": "Mayor Green",
+        "it": "Sindaco Green"
+      },
+      "definition": {
+        "en": "The green character (Reverend Green in older editions).",
+        "it": "Il personaggio verde (Reverendo Green nelle edizioni precedenti)."
+      },
+      "aliases": {
+        "en": ["Reverend Green", "Mr Green"],
+        "it": ["Reverendo Green", "verde"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "green"
+      }
+    },
+    {
+      "id": "peacock",
+      "term": {
+        "en": "Solicitor Peacock",
+        "it": "Avvocatessa Peacock"
+      },
+      "definition": {
+        "en": "The blue character (Mrs Peacock in older editions).",
+        "it": "Il personaggio blu (Contessa Peacock nelle edizioni precedenti)."
+      },
+      "aliases": {
+        "en": ["Mrs Peacock", "blue"],
+        "it": ["Contessa Peacock", "Signora Pavone", "blu"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "peacock"
+      }
+    },
+    {
+      "id": "plum",
+      "term": {
+        "en": "Professor Plum",
+        "it": "Professor Plum"
+      },
+      "definition": {
+        "en": "The purple character.",
+        "it": "Il personaggio viola."
+      },
+      "aliases": {
+        "en": ["purple"],
+        "it": ["viola"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "plum"
+      }
+    },
+    {
+      "id": "white",
+      "term": {
+        "en": "Chef White",
+        "it": "Chef White"
+      },
+      "definition": {
+        "en": "The white character; the edition before this one had Dr Orchid instead.",
+        "it": "Il personaggio bianco; nell'edizione precedente c'era la Dottoressa Orchid."
+      },
+      "aliases": {
+        "en": ["Mrs White", "Dr Orchid"],
+        "it": ["Signora Bianchi", "Dottoressa Orchid", "bianco"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "white"
+      }
+    },
+    {
+      "id": "candlestick",
+      "term": {
+        "en": "Candlestick",
+        "it": "Candeliere"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "aliases": {
+        "en": [],
+        "it": ["candelabro"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "candlestick"
+      }
+    },
+    {
+      "id": "dagger",
+      "term": {
+        "en": "Dagger",
+        "it": "Pugnale"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "aliases": {
+        "en": ["knife"],
+        "it": ["coltello"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "dagger"
+      }
+    },
+    {
+      "id": "lead-pipe",
+      "term": {
+        "en": "Lead pipe",
+        "it": "Tubo di piombo"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "aliases": {
+        "en": ["lead piping"],
+        "it": ["spranga"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "lead-pipe"
+      }
+    },
+    {
+      "id": "revolver",
+      "term": {
+        "en": "Revolver",
+        "it": "Pistola"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "aliases": {
+        "en": ["gun"],
+        "it": ["rivoltella"]
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "revolver"
+      }
+    },
+    {
+      "id": "rope",
+      "term": {
+        "en": "Rope",
+        "it": "Corda"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "rope"
+      }
+    },
+    {
+      "id": "wrench",
+      "term": {
+        "en": "Wrench",
+        "it": "Chiave inglese"
+      },
+      "definition": {
+        "en": "Weapon.",
+        "it": "Arma."
+      },
+      "aliases": {
+        "en": ["spanner"],
+        "it": []
+      },
+      "icon": {
+        "sceneId": "suspects-weapons",
+        "hotspotId": "wrench"
+      }
+    },
+    {
+      "id": "kitchen",
+      "term": {
+        "en": "Kitchen",
+        "it": "Cucina"
+      },
+      "definition": {
+        "en": "Corner room. Secret passage to the Study.",
+        "it": "Stanza d'angolo. Passaggio segreto per lo Studio."
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "kitchen"
+      }
+    },
+    {
+      "id": "ballroom",
+      "term": {
+        "en": "Ballroom",
+        "it": "Sala da ballo"
+      },
+      "definition": {
+        "en": "Room between the Kitchen and the Conservatory.",
+        "it": "Stanza tra la Cucina e la Serra."
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "ballroom"
+      }
+    },
+    {
+      "id": "conservatory",
+      "term": {
+        "en": "Conservatory",
+        "it": "Serra"
+      },
+      "definition": {
+        "en": "Corner room. Secret passage to the Lounge.",
+        "it": "Stanza d'angolo. Passaggio segreto per il Salotto."
+      },
+      "aliases": {
+        "en": ["greenhouse"],
+        "it": ["giardino d'inverno"]
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "conservatory"
+      }
+    },
+    {
+      "id": "dining-room",
+      "term": {
+        "en": "Dining room",
+        "it": "Sala da pranzo"
+      },
+      "definition": {
+        "en": "Room between the Kitchen and the Lounge.",
+        "it": "Stanza tra la Cucina e il Salotto."
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "dining-room"
+      }
+    },
+    {
+      "id": "billiard-room",
+      "term": {
+        "en": "Billiard room",
+        "it": "Sala da biliardo"
+      },
+      "definition": {
+        "en": "Room between the Conservatory and the Library.",
+        "it": "Stanza tra la Serra e la Biblioteca."
+      },
+      "aliases": {
+        "en": ["pool room"],
+        "it": ["sala del biliardo"]
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "billiard-room"
+      }
+    },
+    {
+      "id": "library",
+      "term": {
+        "en": "Library",
+        "it": "Biblioteca"
+      },
+      "definition": {
+        "en": "Room between the Billiard room and the Study.",
+        "it": "Stanza tra la Sala da biliardo e lo Studio."
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "library"
+      }
+    },
+    {
+      "id": "lounge",
+      "term": {
+        "en": "Lounge",
+        "it": "Salotto"
+      },
+      "definition": {
+        "en": "Corner room. Secret passage to the Conservatory. Some old Italian sets call it Veranda.",
+        "it": "Stanza d'angolo. Passaggio segreto per la Serra. In alcune vecchie edizioni si chiama Veranda."
+      },
+      "aliases": {
+        "en": ["living room"],
+        "it": ["Veranda", "soggiorno"]
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "lounge"
+      }
+    },
+    {
+      "id": "hall",
+      "term": {
+        "en": "Hall",
+        "it": "Ingresso"
+      },
+      "definition": {
+        "en": "Room between the Lounge and the Study.",
+        "it": "Stanza tra il Salotto e lo Studio."
+      },
+      "aliases": {
+        "en": ["entrance"],
+        "it": ["Anticamera", "atrio"]
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "hall"
+      }
+    },
+    {
+      "id": "study",
+      "term": {
+        "en": "Study",
+        "it": "Studio"
+      },
+      "definition": {
+        "en": "Corner room. Secret passage to the Kitchen.",
+        "it": "Stanza d'angolo. Passaggio segreto per la Cucina."
+      },
+      "aliases": {
+        "en": ["office"],
+        "it": []
+      },
+      "icon": {
+        "sceneId": "rooms",
+        "hotspotId": "study"
+      }
+    }
+  ]
+}

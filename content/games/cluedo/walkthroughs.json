@@ -1,0 +1,151 @@
+[
+  {
+    "id": "first-turn",
+    "title": {
+      "en": "Your first turn",
+      "it": "Il tuo primo turno"
+    },
+    "level": "newbie",
+    "steps": [
+      {
+        "id": "case",
+        "text": {
+          "en": "Three cards are hidden in the envelope: who, with what, where. Everything else is in somebody's hand.",
+          "it": "Nella busta ci sono tre carte: chi, con cosa, dove. Tutte le altre sono in mano a qualcuno."
+        },
+        "sceneId": "rooms",
+        "highlightHotspots": ["envelope"]
+      },
+      {
+        "id": "roll",
+        "text": {
+          "en": "Roll both dice. A magnifying glass counts as 1 and gives you a Clue card to read aloud.",
+          "it": "Tira i due dadi. La lente vale 1 e ti fa pescare una carta Indizio da leggere ad alta voce."
+        },
+        "flowNodeRef": "roll",
+        "sceneId": "board",
+        "highlightHotspots": ["dice", "clue-deck"]
+      },
+      {
+        "id": "walk",
+        "text": {
+          "en": "Walk to a room. You don't need the exact number: reaching the door is enough.",
+          "it": "Vai verso una stanza. Non serve il numero esatto: basta arrivare alla porta."
+        },
+        "flowNodeRef": "walk",
+        "sceneId": "board",
+        "highlightHotspots": ["lounge", "hall", "dining-room"]
+      },
+      {
+        "id": "passage",
+        "text": {
+          "en": "Corner rooms have a secret passage to the opposite corner.",
+          "it": "Le stanze d'angolo hanno un passaggio segreto per l'angolo opposto."
+        },
+        "flowNodeRef": "passage",
+        "sceneId": "rooms",
+        "check": {
+          "question": {
+            "en": "You are in the Kitchen. Tap where its passage leads.",
+            "it": "Sei in Cucina. Tocca dove porta il passaggio."
+          },
+          "answerHotspotId": "study",
+          "explanation": {
+            "en": "Kitchen–Study, and Conservatory–Lounge.",
+            "it": "Cucina–Studio, e Serra–Salotto."
+          }
+        }
+      },
+      {
+        "id": "suggest",
+        "text": {
+          "en": "In the Kitchen you could say: \"Plum, with the rope, in the Kitchen\". Both tokens move to your room.",
+          "it": "In Cucina potresti dire: «Plum, con la corda, in Cucina». Le due pedine si spostano nella tua stanza."
+        },
+        "flowNodeRef": "suggest",
+        "sceneId": "suspects-weapons",
+        "highlightHotspots": ["plum", "rope"]
+      },
+      {
+        "id": "answer",
+        "text": {
+          "en": "The first player on your left who has Plum, the rope or the Kitchen secretly shows you one. Mark it.",
+          "it": "Il primo alla tua sinistra che ha Plum, la corda o la Cucina te ne mostra una in segreto. Segnala."
+        },
+        "flowNodeRef": "mark-sheet",
+        "sceneId": "notepad"
+      },
+      {
+        "id": "accuse",
+        "text": {
+          "en": "Only one suspect, weapon and room left? Accuse. You get just one try.",
+          "it": "Restano un solo sospettato, una sola arma e una sola stanza? Accusa. Hai un solo tentativo."
+        },
+        "flowNodeRef": "accuse",
+        "sceneId": "rooms",
+        "highlightHotspots": ["envelope"]
+      }
+    ]
+  },
+  {
+    "id": "reading-the-sheet",
+    "title": {
+      "en": "Reading the sheet",
+      "it": "Leggere il foglio"
+    },
+    "level": "any",
+    "steps": [
+      {
+        "id": "columns",
+        "text": {
+          "en": "One column per player. Your own goes first and sums up what you know.",
+          "it": "Una colonna per giocatore. La tua va per prima e riassume ciò che sai."
+        },
+        "sceneId": "notepad",
+        "focus": {
+          "x": 0.05,
+          "y": 0.1,
+          "w": 0.9,
+          "h": 0.3
+        },
+        "highlightHotspots": ["players"]
+      },
+      {
+        "id": "cross",
+        "text": {
+          "en": "An X means you've seen the card: it can't be in the envelope.",
+          "it": "Una X significa che hai visto la carta: non può essere nella busta."
+        },
+        "sceneId": "notepad",
+        "focus": {
+          "x": 0.05,
+          "y": 0.15,
+          "w": 0.9,
+          "h": 0.27
+        },
+        "highlightHotspots": ["who"],
+        "check": {
+          "question": {
+            "en": "Tap the section that is already solved.",
+            "it": "Tocca la sezione già risolta."
+          },
+          "answerHotspotId": "who",
+          "explanation": {
+            "en": "Five characters are crossed off, so it's Plum.",
+            "it": "Cinque personaggi sono esclusi, quindi è Plum."
+          }
+        }
+      },
+      {
+        "id": "probe",
+        "text": {
+          "en": "Next, name cards you hold together with the one you're unsure of: any answer settles it.",
+          "it": "Ora nomina carte che hai in mano insieme a quella su cui hai dubbi: qualsiasi risposta la chiarisce."
+        },
+        "flowNodeRef": "suggest",
+        "sceneId": "notepad",
+        "highlightHotspots": ["what", "where"]
+      }
+    ]
+  }
+]

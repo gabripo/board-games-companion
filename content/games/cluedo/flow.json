@@ -1,0 +1,219 @@
+{
+  "id": "game",
+  "kind": "repeat",
+  "title": {
+    "en": "Investigate until the case is solved",
+    "it": "Indagate finché il caso è risolto"
+  },
+  "until": {
+    "en": "someone makes a correct accusation (or everyone has accused wrongly)",
+    "it": "qualcuno fa l'accusa giusta (o tutti hanno sbagliato)"
+  },
+  "untilRuleRef": "accusation-right",
+  "ruleRefs": ["objective"],
+  "children": [
+    {
+      "id": "turns",
+      "kind": "turnOrder",
+      "title": {
+        "en": "Players' turns",
+        "it": "Turni dei giocatori"
+      },
+      "order": "clockwise",
+      "firstPlayer": {
+        "en": "Winner of the die roll",
+        "it": "Chi ha vinto il tiro del dado"
+      },
+      "actor": "active-player",
+      "ruleRefs": ["turn", "nobody-wins"],
+      "children": [
+        {
+          "id": "roll",
+          "kind": "roll",
+          "title": {
+            "en": "Roll both dice",
+            "it": "Tira i due dadi"
+          },
+          "dieId": "d6-lens",
+          "count": 2,
+          "ruleRefs": ["turn"],
+          "outcomes": [
+            {
+              "label": {
+                "en": "At least one magnifying glass",
+                "it": "Almeno una lente"
+              },
+              "faces": ["lens"],
+              "children": [
+                {
+                  "id": "clue-card",
+                  "kind": "step",
+                  "title": {
+                    "en": "Draw one Clue card, read it aloud, do it",
+                    "it": "Pesca una carta Indizio, leggila ad alta voce, eseguila"
+                  },
+                  "ruleRefs": ["clue-cards"]
+                }
+              ]
+            },
+            {
+              "label": {
+                "en": "Numbers only: nothing extra",
+                "it": "Solo numeri: nessun effetto"
+              },
+              "faces": ["n2", "n3", "n4", "n5", "n6"]
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "kind": "choice",
+          "title": {
+            "en": "Move",
+            "it": "Muoviti"
+          },
+          "pick": {
+            "min": 1,
+            "max": 1
+          },
+          "ruleRefs": ["turn"],
+          "options": [
+            {
+              "id": "walk",
+              "kind": "step",
+              "title": {
+                "en": "Walk up to the total rolled",
+                "it": "Cammina fino al totale dei dadi"
+              },
+              "ruleRefs": ["movement", "blocked", "enter-room"]
+            },
+            {
+              "id": "passage",
+              "kind": "step",
+              "title": {
+                "en": "In a corner room: take the secret passage",
+                "it": "In una stanza d'angolo: usa il passaggio segreto"
+              },
+              "ruleRefs": ["secret-passages"],
+              "sceneRef": {
+                "sceneId": "rooms"
+              }
+            },
+            {
+              "id": "stay",
+              "kind": "step",
+              "title": {
+                "en": "Already in a room: stay there",
+                "it": "Sei già in una stanza: restaci"
+              },
+              "ruleRefs": ["stay-in-room"]
+            }
+          ]
+        },
+        {
+          "id": "peek",
+          "kind": "step",
+          "title": {
+            "en": "Two players: look at the card in the room you entered",
+            "it": "In due: guarda la carta nella stanza in cui sei entrato"
+          },
+          "conditions": {
+            "playerCount": [2]
+          },
+          "ruleRefs": ["room-cards"]
+        },
+        {
+          "id": "in-room",
+          "kind": "trigger",
+          "title": {
+            "en": "Suggestion",
+            "it": "Ipotesi"
+          },
+          "when": {
+            "en": "you are in a room",
+            "it": "sei in una stanza"
+          },
+          "ruleRefs": ["suggestion"],
+          "children": [
+            {
+              "id": "suggest",
+              "kind": "step",
+              "title": {
+                "en": "Name a character, a weapon and this room",
+                "it": "Nomina un personaggio, un'arma e questa stanza"
+              },
+              "ruleRefs": ["suggestion", "tip-probe"],
+              "sceneRef": {
+                "sceneId": "suspects-weapons"
+              }
+            },
+            {
+              "id": "bring-tokens",
+              "kind": "step",
+              "title": {
+                "en": "Move that character and weapon here",
+                "it": "Sposta qui quel personaggio e quell'arma"
+              },
+              "ruleRefs": ["move-suggested"]
+            },
+            {
+              "id": "answer",
+              "kind": "step",
+              "title": {
+                "en": "From your left: the first player with a named card secretly shows you one",
+                "it": "Da sinistra: il primo che ha una carta nominata te ne mostra una in segreto"
+              },
+              "actor": "each-player",
+              "ruleRefs": ["show-card", "no-card", "tip-listen"]
+            },
+            {
+              "id": "mark-sheet",
+              "kind": "step",
+              "title": {
+                "en": "Mark it on your sheet",
+                "it": "Segnala sul tuo foglio"
+              },
+              "ruleRefs": ["notes"],
+              "sceneRef": {
+                "sceneId": "notepad"
+              }
+            }
+          ]
+        },
+        {
+          "id": "accuse",
+          "kind": "choice",
+          "title": {
+            "en": "Sure of all three? You may accuse",
+            "it": "Sicuro di tutte e tre? Puoi accusare"
+          },
+          "pick": {
+            "min": 0,
+            "max": 1
+          },
+          "ruleRefs": ["accusation"],
+          "options": [
+            {
+              "id": "right",
+              "kind": "step",
+              "title": {
+                "en": "Envelope matches: you win",
+                "it": "La busta corrisponde: hai vinto"
+              },
+              "ruleRefs": ["accusation-right"]
+            },
+            {
+              "id": "wrong",
+              "kind": "step",
+              "title": {
+                "en": "Any mismatch: no more turns, but keep showing cards",
+                "it": "Qualcosa non torna: niente più turni, ma continui a mostrare carte"
+              },
+              "ruleRefs": ["accusation-wrong"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
